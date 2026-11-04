@@ -21,7 +21,6 @@ from runloop_api_client.types import (
     DevboxSnapshotView,
     DevboxResourceUsageView,
     DevboxExecutionDetailView,
-    DevboxCreateSSHKeyResponse,
     DevboxAsyncExecutionDetailView,
 )
 from runloop_api_client._response import (
@@ -403,44 +402,6 @@ class TestDevboxes:
     def test_path_params_create_pty_tunnel(self, client: Runloop) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             client.devboxes.with_raw_response.create_pty_tunnel(
-                "",
-            )
-
-    @parametrize
-    def test_method_create_ssh_key(self, client: Runloop) -> None:
-        devbox = client.devboxes.create_ssh_key(
-            "id",
-        )
-        assert_matches_type(DevboxCreateSSHKeyResponse, devbox, path=["response"])
-
-    @parametrize
-    def test_raw_response_create_ssh_key(self, client: Runloop) -> None:
-        response = client.devboxes.with_raw_response.create_ssh_key(
-            "id",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        devbox = response.parse()
-        assert_matches_type(DevboxCreateSSHKeyResponse, devbox, path=["response"])
-
-    @parametrize
-    def test_streaming_response_create_ssh_key(self, client: Runloop) -> None:
-        with client.devboxes.with_streaming_response.create_ssh_key(
-            "id",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            devbox = response.parse()
-            assert_matches_type(DevboxCreateSSHKeyResponse, devbox, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
-
-    @parametrize
-    def test_path_params_create_ssh_key(self, client: Runloop) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
-            client.devboxes.with_raw_response.create_ssh_key(
                 "",
             )
 
@@ -2255,44 +2216,6 @@ class TestAsyncDevboxes:
     async def test_path_params_create_pty_tunnel(self, async_client: AsyncRunloop) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             await async_client.devboxes.with_raw_response.create_pty_tunnel(
-                "",
-            )
-
-    @parametrize
-    async def test_method_create_ssh_key(self, async_client: AsyncRunloop) -> None:
-        devbox = await async_client.devboxes.create_ssh_key(
-            "id",
-        )
-        assert_matches_type(DevboxCreateSSHKeyResponse, devbox, path=["response"])
-
-    @parametrize
-    async def test_raw_response_create_ssh_key(self, async_client: AsyncRunloop) -> None:
-        response = await async_client.devboxes.with_raw_response.create_ssh_key(
-            "id",
-        )
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        devbox = await response.parse()
-        assert_matches_type(DevboxCreateSSHKeyResponse, devbox, path=["response"])
-
-    @parametrize
-    async def test_streaming_response_create_ssh_key(self, async_client: AsyncRunloop) -> None:
-        async with async_client.devboxes.with_streaming_response.create_ssh_key(
-            "id",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            devbox = await response.parse()
-            assert_matches_type(DevboxCreateSSHKeyResponse, devbox, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
-
-    @parametrize
-    async def test_path_params_create_ssh_key(self, async_client: AsyncRunloop) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
-            await async_client.devboxes.with_raw_response.create_ssh_key(
                 "",
             )
 
