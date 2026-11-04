@@ -174,24 +174,6 @@ class TestAsyncNetworkInterface:
     """Tests for _AsyncNetworkInterface."""
 
     @pytest.mark.asyncio
-    async def test_create_ssh_key(self, mock_async_client: AsyncMock) -> None:
-        """Test create SSH key."""
-        ssh_key_response = SimpleNamespace(public_key="ssh-rsa ...")
-        mock_async_client.devboxes.create_ssh_key = AsyncMock(return_value=ssh_key_response)
-
-        devbox = AsyncDevbox(mock_async_client, "dbx_123")
-        result = await devbox.net.create_ssh_key(
-            extra_headers={"X-Custom": "value"},
-            extra_query={"param": "value"},
-            extra_body={"key": "value"},
-            timeout=30.0,
-            idempotency_key="key-123",
-        )
-
-        assert result == ssh_key_response
-        mock_async_client.devboxes.create_ssh_key.assert_called_once()
-
-    @pytest.mark.asyncio
     async def test_remove_tunnel(self, mock_async_client: AsyncMock) -> None:
         """Test remove tunnel."""
         mock_async_client.devboxes.remove_tunnel = AsyncMock(return_value=object())

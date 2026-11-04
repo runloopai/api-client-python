@@ -265,30 +265,6 @@ class TestFileInterface:
 class TestNetworkInterface:
     """Tests for _NetworkInterface."""
 
-    def test_create_ssh_key(self, mock_client: Mock) -> None:
-        """Test create SSH key."""
-        ssh_key_response = SimpleNamespace(public_key="ssh-rsa ...")
-        mock_client.devboxes.create_ssh_key.return_value = ssh_key_response
-
-        devbox = Devbox(mock_client, "dbx_123")
-        result = devbox.net.create_ssh_key(
-            extra_headers={"X-Custom": "value"},
-            extra_query={"param": "value"},
-            extra_body={"key": "value"},
-            timeout=30.0,
-            idempotency_key="key-123",
-        )
-
-        assert result == ssh_key_response
-        mock_client.devboxes.create_ssh_key.assert_called_once_with(
-            "dbx_123",
-            extra_headers={"X-Custom": "value"},
-            extra_query={"param": "value"},
-            extra_body={"key": "value"},
-            timeout=30.0,
-            idempotency_key="key-123",
-        )
-
     def test_remove_tunnel(self, mock_client: Mock) -> None:
         """Test remove tunnel."""
         mock_client.devboxes.remove_tunnel.return_value = object()

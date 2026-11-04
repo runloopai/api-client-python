@@ -440,21 +440,6 @@ class TestAsyncDevboxNetworking:
     """Test async devbox networking operations."""
 
     @pytest.mark.timeout(TWO_MINUTE_TIMEOUT)
-    async def test_create_ssh_key(self, async_sdk_client: AsyncRunloopSDK) -> None:
-        """Test creating SSH key for devbox."""
-        devbox = await async_sdk_client.devbox.create(
-            name=unique_name("sdk-async-devbox-ssh"),
-            launch_parameters={"resource_size_request": "SMALL", "keep_alive_time_seconds": 60 * 5},
-        )
-
-        try:
-            ssh_key = await devbox.net.create_ssh_key()
-            assert ssh_key is not None
-            assert ssh_key.ssh_private_key is not None
-        finally:
-            await devbox.shutdown()
-
-    @pytest.mark.timeout(TWO_MINUTE_TIMEOUT)
     async def test_create_with_tunnel_param(self, async_sdk_client: AsyncRunloopSDK) -> None:
         """Test creating a devbox with tunnel configuration in create params."""
         devbox = await async_sdk_client.devbox.create(

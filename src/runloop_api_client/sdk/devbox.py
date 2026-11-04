@@ -11,7 +11,6 @@ from ..types import (
     DevboxView,
     TunnelView,
     DevboxExecutionDetailView,
-    DevboxCreateSSHKeyResponse,
 )
 from ._types import (
     LogCallback,
@@ -650,30 +649,11 @@ class FileInterface:
 class NetworkInterface:
     """Interface for network operations on a devbox.
 
-    Accessed via devbox.net property. Provides methods for SSH access and tunneling.
+    Accessed via devbox.net property. Provides methods for tunneling.
     """
 
     def __init__(self, devbox: Devbox) -> None:
         self._devbox = devbox
-
-    def create_ssh_key(
-        self,
-        **options: Unpack[LongRequestOptions],
-    ) -> DevboxCreateSSHKeyResponse:
-        """Create an SSH key for remote access to the devbox.
-
-        :param options: Optional long-running request configuration
-        :return: Response containing SSH connection info
-        :rtype: :class:`~runloop_api_client.types.devbox_create_ssh_key_response.DevboxCreateSSHKeyResponse`
-
-        Example:
-            >>> ssh_key = devbox.net.create_ssh_key()
-            >>> print(f"SSH URL: {ssh_key.url}")
-        """
-        return self._devbox._client.devboxes.create_ssh_key(
-            self._devbox.id,
-            **options,
-        )
 
     def enable_tunnel(
         self,

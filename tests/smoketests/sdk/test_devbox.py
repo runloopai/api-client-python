@@ -436,21 +436,6 @@ class TestDevboxNetworking:
     """Test devbox networking operations."""
 
     @pytest.mark.timeout(TWO_MINUTE_TIMEOUT)
-    def test_create_ssh_key(self, sdk_client: RunloopSDK) -> None:
-        """Test creating SSH key for devbox."""
-        devbox = sdk_client.devbox.create(
-            name=unique_name("sdk-devbox-ssh"),
-            launch_parameters={"resource_size_request": "SMALL", "keep_alive_time_seconds": 60 * 5},
-        )
-
-        try:
-            ssh_key = devbox.net.create_ssh_key()
-            assert ssh_key is not None
-            assert ssh_key.ssh_private_key is not None
-        finally:
-            devbox.shutdown()
-
-    @pytest.mark.timeout(TWO_MINUTE_TIMEOUT)
     def test_create_with_tunnel_param(self, sdk_client: RunloopSDK) -> None:
         """Test creating a devbox with tunnel configuration in create params."""
         devbox = sdk_client.devbox.create(
