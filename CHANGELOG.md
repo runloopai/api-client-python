@@ -1,5 +1,28 @@
 # Changelog
 
+## [4.0.0](https://github.com/runloopai/api-client-python/compare/v3.0.0...v4.0.0) (2026-11-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove SSH support from the platform
+* remove Mirrorball and customer mirror controls
+
+### Features
+
+* remove SSH support from the platform ([4dafee7](https://github.com/runloopai/api-client-python/commit/4dafee7eadd5cd2ae1288e41c833fcd184aa5a92))
+
+
+### Chores
+
+* remove Mirrorball and customer mirror controls ([81fbf99](https://github.com/runloopai/api-client-python/commit/81fbf99bf848639fe74738fc506dac56adfee4bb))
+* remove the SSH devbox helpers ([#18](https://github.com/runloopai/api-client-python/issues/18)) ([bf94b51](https://github.com/runloopai/api-client-python/commit/bf94b51a5a89fd1f4ecaffe887d4ee78a16f6fdd))
+
+
+### Refactors
+
+* **billing:** remove Amazon Marketplace billing ([6f1cef4](https://github.com/runloopai/api-client-python/commit/6f1cef47b7f48c39073089f17db19e3901cf0315))
+
 ## [3.0.0](https://github.com/runloopai/api-client-python/compare/v2.0.0...v3.0.0) (2026-10-23)
 
 
